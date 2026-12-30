@@ -1,4 +1,4 @@
-FROM mirror.gcr.io/golang:1.26
+FROM mirror.gcr.io/golang:1.27
 
 VOLUME /app
 WORKDIR /app
