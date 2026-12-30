@@ -12,7 +12,7 @@ import (
 	"github.com/vodolaz095/pkg/stopper"
 	"github.com/vodolaz095/pkg/tracing"
 	"github.com/vodolaz095/pkg/zerologger"
-	semconv "go.opentelemetry.io/otel/semconv/v1.21.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/sync/errgroup"
 
@@ -55,7 +55,7 @@ func main() {
 	err = tracing.Start(cfg.Tracing,
 		semconv.ServiceName("nginx-ldap-auth"),
 		semconv.ServiceVersion(Version),
-		semconv.DeploymentEnvironment(cfg.Realm),
+		semconv.DeploymentName(cfg.Realm),
 	)
 	if err != nil {
 		log.Fatal().Err(err).Msgf("error configuring tracing: %s", err)
@@ -79,6 +79,7 @@ func main() {
 		ExtractGroups: true,
 		GroupsOU:      cfg.Authenticator.GroupsOU,
 		TTL:           cfg.Authenticator.TTL,
+		DropLDAPEntry: true,
 		LogDebugFunc: func(ctx context.Context, format string, data ...any) {
 			span := trace.SpanFromContext(ctx)
 			logger := log.Debug().CallerSkipFrame(2)

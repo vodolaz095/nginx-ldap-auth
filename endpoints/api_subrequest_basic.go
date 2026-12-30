@@ -11,7 +11,7 @@ import (
 	"github.com/vodolaz095/ldap4gin"
 	"github.com/vodolaz095/pkg/tracing"
 	"go.opentelemetry.io/otel/attribute"
-	semconv "go.opentelemetry.io/otel/semconv/v1.21.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -29,7 +29,6 @@ func (api *API) injectBasicAuth() {
 		span := trace.SpanFromContext(c.Request.Context())
 		span.SetName("subrequest_basic")
 		tracing.AttachCodeLocationToSpan(span)
-		span.SetAttributes(semconv.NetHostName(c.Request.Host))
 		span.SetAttributes(semconv.ServerAddress(c.Request.Host))
 		origin := c.GetHeader("X-Original-URI")
 		if origin != "" {
